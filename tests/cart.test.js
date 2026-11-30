@@ -34,9 +34,15 @@ test("money is formatted with two decimals", () => {
   assert.equal(formatMoney(5), "$5.00");
 });
 
-test("carts with several items get the bulk discount", () => {
-  const cart = addItem(createCart(), mug, 4);
-  assert.equal(bulkDiscount(cart), 6.4);
+test("carts with three or more items get the bulk discount", () => {
+  const cart = addItem(createCart(), mug, 3);
+  assert.equal(bulkDiscount(cart), 4.8);
+});
+
+test("bulk discount is rounded to cents before totaling", () => {
+  const pricey = { id: "widget", name: "Widget", price: 33.35 };
+  const cart = addItem(createCart(), pricey, 3);
+  assert.deepEqual(totals(cart), { subtotal: 100.05, discount: 10.01, tax: 8, total: 98.04 });
 });
 
 test("small carts pay full price", () => {
